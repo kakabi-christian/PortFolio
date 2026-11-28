@@ -73,7 +73,7 @@ const STRENGTHS = [
   {
     icon: MdVerified,
     title: 'Technologies modernes',
-    text: "Je travaille avec Laravel et React, des outils fiables, très utilisés et faciles à faire évoluer."
+    text: "Je travaille avec divers frameworks, des outils fiables, très utilisés et faciles à faire évoluer."
   },
   {
     icon: MdSupportAgent,

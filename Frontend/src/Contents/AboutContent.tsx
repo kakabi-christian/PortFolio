@@ -331,7 +331,7 @@ export default function AboutContent() {
     {
       period: "2024 – 2025 (Deuxième année)",
       title:
-        "IUC — Programmation et Développement d'Applications Mobiles (PAM)",
+        "IUC - Programmation et Développement d'Applications Mobiles (PAM)",
       place: "Logbessou, Douala",
       color: GREEN,
       content: (
@@ -348,7 +348,7 @@ export default function AboutContent() {
     {
       period: "2025 – 2026 (Troisième année – En cours)",
       title:
-        "IUC — Concepteur Développeur Web Full-Stack (CDWFS) & Perspective Internationale",
+        "IUC - Concepteur Développeur Web Full-Stack (CDWFS) & Perspective Internationale",
       place: "Logbessou, Douala",
       color: ACCENT,
       current: true,
