@@ -4,9 +4,9 @@ import {
   FaBriefcase,
   FaUserCheck,
   FaMapMarkerAlt,
-  FaRocket,
   FaGamepad,
   FaPalette,
+  FaPhoneAlt,
 } from "react-icons/fa";
 import { useTheme } from "../Context/ThemeContext";
 
@@ -284,10 +284,38 @@ function AboutBackground3D({
   );
 }
 
+/* ============================================================
+   EN-TÊTE DE SECTION (numéro + titre à gauche)
+   ============================================================ */
+function SectionHead({
+  index,
+  icon,
+  title,
+  color,
+}: {
+  index: string;
+  icon: React.ReactNode;
+  title: string;
+  color: string;
+}) {
+  return (
+    <div className="sec-head">
+      <span className="sec-index" style={{ color }}>
+        {index}
+      </span>
+      <h3 className="sec-title" style={{ color: "var(--color-text-main)" }}>
+        <span style={{ color }} className="me-2">
+          {icon}
+        </span>
+        {title}
+      </h3>
+    </div>
+  );
+}
+
 export default function AboutContent() {
   const { theme } = useTheme();
   const isDark = theme === "dark";
-  const isMobile = useIsMobile();
 
   // Accents recalculés selon le thème (contraste correct sur fond clair)
   const ACCENT = isDark ? "#38bdf8" : "#0284c7";
@@ -296,40 +324,30 @@ export default function AboutContent() {
 
   // Fond principal : #020617 exact en dark (demande explicite), thème sinon
   const pageBg = isDark ? "#020617" : "var(--color-bg)";
-  // Fond "encastré" des blocs internes (timeline, contact, expérience) :
-  // en dark on garde #020617 (contraste net contre les cartes translucides),
-  // en light on utilise une nuance de surface secondaire du thème
   const insetBg = isDark ? "#020617" : "var(--color-surface-2)";
 
-  const cardShadowStrong = isDark
-    ? "0 25px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1)"
-    : "0 20px 40px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.6)";
-  const cardShadowMed = isDark
-    ? "0 15px 35px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05)"
-    : "0 12px 28px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.5)";
-  const headerBadgeShadow = isDark
-    ? "0 8px 32px rgba(0,0,0,0.3)"
-    : "0 8px 24px rgba(15, 23, 42, 0.08)";
-
-  // Étapes du parcours académique (affichées sur la frise verticale).
+  // Étapes du parcours académique.
   // Pour ajouter une étape, ajoute simplement un objet à ce tableau.
   const academicSteps: Array<{
+    year: string;
     period: string;
     title: string;
     place: string;
     color: string;
     current?: boolean;
-    content: React.ReactNode;
+    content?: React.ReactNode;
   }> = [
     {
-      period: "2023 – 2024 (Première année)",
+      year: "2023",
+      period: "2023 – 2024 · Première année",
       title: "Institut Universitaire de la Côte (IUC)",
       place: "Logbessou, Douala — Technologie de l'Informatique (TI)",
       color: GREEN,
       content: <>Réorientation réussie vers le numérique.</>,
     },
     {
-      period: "2024 – 2025 (Deuxième année)",
+      year: "2024",
+      period: "2024 – 2025 · Deuxième année",
       title:
         "IUC - Programmation et Développement d'Applications Mobiles (PAM)",
       place: "Logbessou, Douala",
@@ -346,9 +364,9 @@ export default function AboutContent() {
       ),
     },
     {
-      period: "2025 – 2026 (Troisième année)",
-      title:
-        "IUC - Concepteur Développeur Web Full-Stack (CDWFS)",
+      year: "2025",
+      period: "2025 – 2026 · Troisième année",
+      title: "IUC - Concepteur Développeur Web Full-Stack (CDWFS)",
       place: "Logbessou, Douala",
       color: GREEN,
       content: (
@@ -362,23 +380,19 @@ export default function AboutContent() {
       ),
     },
     {
-      period: "2026 – 2027 (Master 1 – En cours)",
+      year: "2026",
+      period: "2026 – 2027 · Master 1",
       title:
         "3iL Ingénieurs - Expert en Architecture et Développement Logiciel (EADL)",
       place: "Limoges, France",
       color: ACCENT,
       current: true,
-      content: (
-        <>
-        
-        </>
-      ),
     },
   ];
 
   useEffect(() => {
     AOS.init({
-      duration: 1000,
+      duration: 900,
       once: true,
       easing: "ease-out-quart",
     });
@@ -394,11 +408,10 @@ export default function AboutContent() {
         transition: "background-color 0.3s ease",
       }}
     >
-      {/* Styles de la frise verticale + avatar */}
       <style>{`
         /* ---------- Marge latérale de la page ---------- */
         .page-wrap.container-fluid {
-          max-width: none;
+          max-width: 1400px;
           padding-left: 16px;
           padding-right: 16px;
         }
@@ -409,25 +422,76 @@ export default function AboutContent() {
           }
         }
 
-        /* ---------- Carte d'identité : largeur ---------- */
-        .profile-card-wrap {
-          position: relative;
-          width: 100%;
-          max-width: 420px;
-          margin: 0 auto;
+        /* ---------- HERO ---------- */
+        .hero {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 40px;
+          align-items: center;
+          padding: 56px 0 72px;
         }
         @media (min-width: 992px) {
-          .profile-card-wrap {
-            max-width: none;
-            margin: 0;
-          }
+          .hero { grid-template-columns: 1.4fr 1fr; }
         }
+        .hero-kicker {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          font-size: 0.78rem;
+          font-weight: 700;
+          letter-spacing: 0.18em;
+          text-transform: uppercase;
+          color: ${GREEN};
+          margin-bottom: 18px;
+        }
+        .hero-kicker::before {
+          content: "";
+          width: 36px;
+          height: 2px;
+          background: ${GREEN};
+          box-shadow: ${isDark ? `0 0 10px ${GREEN}` : "none"};
+        }
+        .hero-name {
+          font-weight: 800;
+          line-height: 1.02;
+          letter-spacing: -0.03em;
+          font-size: clamp(2.6rem, 7vw, 5.4rem);
+          margin: 0 0 18px;
+          color: var(--color-text-main);
+        }
+        .hero-name .grad {
+          background: linear-gradient(100deg, ${ACCENT}, ${GREEN});
+          -webkit-background-clip: text;
+          background-clip: text;
+          color: transparent;
+        }
+        .hero-role {
+          font-size: clamp(1rem, 2vw, 1.25rem);
+          color: var(--color-text-muted);
+          max-width: 560px;
+          line-height: 1.6;
+          margin-bottom: 26px;
+        }
+        .hero-role strong { color: var(--color-text-main); }
 
         /* ---------- Avatar KC ---------- */
+        .avatar-wrap {
+          position: relative;
+          display: flex;
+          justify-content: center;
+        }
+        .avatar-wrap::before {
+          content: "";
+          position: absolute;
+          inset: 8%;
+          border-radius: 50%;
+          background: radial-gradient(circle, ${ACCENT}33, transparent 70%);
+          filter: blur(40px);
+        }
         .avatar-ring {
           position: relative;
-          width: 160px;
-          height: 160px;
+          width: clamp(200px, 26vw, 280px);
+          aspect-ratio: 1;
           border-radius: 50%;
           animation: avatarPulse 3s ease-in-out infinite;
         }
@@ -441,113 +505,262 @@ export default function AboutContent() {
         }
         .avatar-inner {
           position: absolute;
-          inset: 6px;
+          inset: 8px;
           border-radius: 50%;
           background: ${insetBg};
           display: flex;
           align-items: center;
           justify-content: center;
-          font-size: 3.2rem;
+          font-size: clamp(3.4rem, 8vw, 5.4rem);
           font-weight: 800;
-          letter-spacing: 2px;
+          letter-spacing: 3px;
           color: ${ACCENT};
-          text-shadow: ${isDark ? `0 0 24px ${ACCENT}80` : "none"};
+          text-shadow: ${isDark ? `0 0 30px ${ACCENT}80` : "none"};
           z-index: 1;
         }
-        @keyframes ringSpin {
-          to { transform: rotate(360deg); }
-        }
+        @keyframes ringSpin { to { transform: rotate(360deg); } }
         @keyframes avatarPulse {
-          0%, 100% { box-shadow: 0 0 20px ${ACCENT}40; }
-          50%      { box-shadow: 0 0 42px ${ACCENT}73; }
+          0%, 100% { box-shadow: 0 0 24px ${ACCENT}40; }
+          50%      { box-shadow: 0 0 56px ${ACCENT}73; }
         }
 
-        /* ---------- Frise verticale ---------- */
-        .tl-wrap {
-          position: relative;
-          padding: 8px 0;
+        /* ---------- Sections ---------- */
+        .sec {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 28px;
+          padding: 56px 0;
+          border-top: 1px solid var(--color-border);
         }
-        .tl-wrap::before {
+        @media (min-width: 992px) {
+          .sec { grid-template-columns: 300px 1fr; gap: 60px; }
+        }
+        .sec-head { position: sticky; top: 90px; align-self: start; }
+        @media (max-width: 991.98px) { .sec-head { position: static; } }
+        .sec-index {
+          display: block;
+          font-size: 0.85rem;
+          font-weight: 800;
+          letter-spacing: 0.2em;
+          margin-bottom: 8px;
+        }
+        .sec-title {
+          font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+          font-weight: 800;
+          letter-spacing: -0.02em;
+          margin: 0;
+          display: flex;
+          align-items: center;
+        }
+
+        .about-text p {
+          font-size: 1.02rem;
+          line-height: 1.9;
+          margin-bottom: 20px;
+          max-width: 760px;
+        }
+
+        /* ---------- Frise du parcours (sans cartes) ---------- */
+        .journey { position: relative; }
+        .j-row {
+          position: relative;
+          display: grid;
+          grid-template-columns: 170px 44px 1fr;
+          grid-template-areas: "year rail body";
+          align-items: start;
+        }
+        .j-year {
+          grid-area: year;
+          padding: 22px 0 22px;
+          text-align: right;
+          font-size: clamp(2.4rem, 5vw, 3.6rem);
+          font-weight: 800;
+          line-height: 1;
+          letter-spacing: -0.03em;
+          color: transparent;
+          -webkit-text-stroke: 1.5px var(--tl-color);
+          opacity: 0.55;
+          transition: opacity 0.35s ease, color 0.35s ease,
+            text-shadow 0.35s ease;
+        }
+        .j-row:hover .j-year,
+        .j-row.current .j-year {
+          opacity: 1;
+          color: var(--tl-color);
+          text-shadow: ${isDark ? "0 0 28px var(--tl-color)" : "none"};
+        }
+
+        .j-rail { grid-area: rail; position: relative; }
+        .j-rail::before {
           content: "";
           position: absolute;
+          left: 50%;
           top: 0;
           bottom: 0;
-          left: 20px;
           width: 2px;
-          border-radius: 2px;
+          transform: translateX(-50%);
           background: linear-gradient(to bottom, ${GREEN}, ${ACCENT});
-          opacity: 0.55;
+          opacity: 0.45;
         }
-        .tl-item {
-          position: relative;
-          padding-left: 56px;
-          margin-bottom: 32px;
-        }
-        .tl-item:last-child {
-          margin-bottom: 0;
-        }
-        .tl-item::after {
-          content: "";
+        .j-row:first-child .j-rail::before { top: 34px; }
+        .j-row:last-child .j-rail::before { bottom: auto; height: 34px; }
+        .j-dot {
           position: absolute;
-          top: 32px;
-          left: 32px;
-          width: 24px;
-          height: 2px;
-          background: var(--tl-color);
-          opacity: 0.4;
-        }
-        .tl-dot {
-          position: absolute;
-          top: 22px;
-          left: 10px;
-          width: 22px;
-          height: 22px;
+          left: 50%;
+          top: 26px;
+          width: 18px;
+          height: 18px;
+          transform: translateX(-50%);
           border-radius: 50%;
           background: var(--tl-color);
-          border: 4px solid ${insetBg};
-          box-shadow: 0 0 0 2px var(--tl-color), 0 0 14px var(--tl-color);
+          border: 3px solid ${pageBg};
+          box-shadow: 0 0 0 2px var(--tl-color),
+            ${isDark ? "0 0 14px var(--tl-color)" : "0 0 0 transparent"};
           z-index: 2;
+          transition: transform 0.3s ease;
         }
-        .tl-dot.current {
-          animation: tlPulse 2s infinite;
-        }
-        @keyframes tlPulse {
+        .j-row:hover .j-dot { transform: translateX(-50%) scale(1.25); }
+        .j-row.current .j-dot { animation: dotPulse 2s infinite; }
+        @keyframes dotPulse {
           0%   { box-shadow: 0 0 0 2px var(--tl-color), 0 0 0 0 var(--tl-color); }
-          70%  { box-shadow: 0 0 0 2px var(--tl-color), 0 0 0 14px transparent; }
+          70%  { box-shadow: 0 0 0 2px var(--tl-color), 0 0 0 16px transparent; }
           100% { box-shadow: 0 0 0 2px var(--tl-color), 0 0 0 0 transparent; }
         }
-        @media (min-width: 768px) {
-          .tl-wrap::before {
-            left: 50%;
-            transform: translateX(-50%);
+
+        .j-body {
+          grid-area: body;
+          position: relative;
+          padding: 22px 0 34px 8px;
+          transition: transform 0.35s ease;
+        }
+        .j-row:hover .j-body { transform: translateX(8px); }
+        .j-body::before {
+          content: "";
+          position: absolute;
+          left: -8px;
+          top: 26px;
+          bottom: 34px;
+          width: 3px;
+          border-radius: 3px;
+          background: var(--tl-color);
+          transform: scaleY(0);
+          transform-origin: top;
+          transition: transform 0.35s ease;
+        }
+        .j-row:hover .j-body::before,
+        .j-row.current .j-body::before { transform: scaleY(1); }
+
+        .j-period {
+          display: inline-block;
+          font-size: 0.72rem;
+          font-weight: 700;
+          letter-spacing: 0.1em;
+          text-transform: uppercase;
+          color: var(--color-text-muted);
+          margin-bottom: 8px;
+        }
+        .j-pill {
+          display: inline-block;
+          margin-left: 10px;
+          padding: 3px 10px;
+          border-radius: 999px;
+          font-size: 0.66rem;
+          font-weight: 800;
+          letter-spacing: 0.12em;
+          background: ${ACCENT};
+          color: #020617;
+          vertical-align: middle;
+        }
+        .j-title {
+          font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+          font-weight: 700;
+          line-height: 1.35;
+          margin: 0 0 6px;
+          color: var(--color-text-main);
+        }
+        .j-place {
+          font-size: 0.9rem;
+          font-weight: 600;
+          color: var(--tl-color);
+          margin: 0 0 8px;
+        }
+        .j-text {
+          font-size: 0.92rem;
+          line-height: 1.7;
+          color: var(--color-text-muted);
+          margin: 0;
+          max-width: 620px;
+        }
+
+        /* Mobile : frise en colonne */
+        @media (max-width: 767.98px) {
+          .j-row {
+            grid-template-columns: 34px 1fr;
+            grid-template-areas: "rail year" "rail body";
           }
-          .tl-item {
-            width: 50%;
-            padding-left: 0;
-            padding-right: 48px;
-          }
-          .tl-item.right {
-            margin-left: 50%;
-            padding-right: 0;
-            padding-left: 48px;
-          }
-          .tl-item::after {
-            left: auto;
-            right: 0;
-            width: 48px;
-          }
-          .tl-item.right::after {
-            right: auto;
-            left: 0;
-          }
-          .tl-dot {
-            left: auto;
-            right: -11px;
-          }
-          .tl-item.right .tl-dot {
-            right: auto;
-            left: -11px;
-          }
+          .j-year { text-align: left; padding: 18px 0 0 6px; font-size: 2.2rem; }
+          .j-body { padding: 6px 0 30px 6px; }
+          .j-row:hover .j-body { transform: none; }
+          .j-body::before { display: none; }
+          .j-dot { top: 24px; }
+          .j-row:first-child .j-rail::before { top: 32px; }
+          .j-row:last-child .j-rail::before { height: 32px; }
+        }
+
+        /* ---------- Expérience ---------- */
+        .xp {
+          position: relative;
+          padding-left: 26px;
+        }
+        .xp::before {
+          content: "";
+          position: absolute;
+          left: 0;
+          top: 4px;
+          bottom: 4px;
+          width: 3px;
+          border-radius: 3px;
+          background: linear-gradient(to bottom, ${ACCENT}, ${GREEN});
+        }
+        .xp h4 {
+          font-size: clamp(1.15rem, 2vw, 1.5rem);
+          font-weight: 800;
+          margin: 0 0 8px;
+          color: var(--color-text-main);
+        }
+
+        /* ---------- Contact ---------- */
+        .contact-strip {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 14px;
+          padding-top: 56px;
+          border-top: 1px solid var(--color-border);
+        }
+        .contact-pill {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 22px;
+          border-radius: 999px;
+          font-size: 0.92rem;
+          font-weight: 600;
+          color: var(--color-text-main);
+          background: ${insetBg};
+          border: 1px solid var(--color-border);
+          transition: border-color 0.3s ease, transform 0.3s ease;
+        }
+        .contact-pill:hover {
+          border-color: ${ACCENT};
+          transform: translateY(-2px);
+        }
+
+        .tag {
+          display: inline-block;
+          padding: 6px 14px;
+          border-radius: 999px;
+          font-size: 0.78rem;
+          font-weight: 600;
         }
       `}</style>
 
@@ -582,364 +795,201 @@ export default function AboutContent() {
         className="container-fluid page-wrap py-4 position-relative"
         style={{ zIndex: 1 }}
       >
-        {/* En-tête de la page */}
-        <div className="text-center mb-5" data-aos="fade-up">
-          <h2
-            className="fw-bold display-5 mb-2"
-            style={{ color: "var(--color-text-main)", marginTop: "25px" }}
-          >
-            À propos de{" "}
-            <span
-              style={{
-                color: ACCENT,
-                textShadow: isDark ? `0 0 20px ${ACCENT}4d` : "none",
-              }}
-            >
-              moi
-            </span>
-          </h2>
-          <div
-            className="mx-auto mb-3"
-            style={{
-              width: "80px",
-              height: "4px",
-              backgroundColor: GREEN,
-              borderRadius: "2px",
-              boxShadow: isDark ? `0 0 10px ${GREEN}` : "none",
-            }}
-          ></div>
-          <p
-            className="lead fs-6 mx-auto"
-            style={{ color: "var(--color-text-muted)", maxWidth: "700px" }}
-          >
-            Découvrez mon parcours, mes compétences full-stack, mon sens du
-            design UI/UX et ma passion pour l'innovation.
-          </p>
-        </div>
-
-        {/* Section 1 : Profil et Informations */}
-        <div className="row g-4 align-items-center mb-5">
-          <div
-            className="col-lg-5 text-center"
-            data-aos="fade-right"
-            data-aos-delay="100"
-          >
-            <div className="profile-card-wrap">
-              {/* Halo flou derrière la carte */}
-              <div
-                className="position-absolute top-50 start-50 translate-middle rounded-4"
+        {/* ===================== HERO ===================== */}
+        <div className="hero">
+          <div data-aos="fade-right">
+            <div className="hero-kicker">À propos de moi</div>
+            <h1 className="hero-name">
+              Kakabi
+              <br />
+              <span className="grad">Christian</span>
+            </h1>
+            <p className="hero-role">
+              Étudiant en <strong>Master 1 EADL</strong> à{" "}
+              <strong>3iL Ingénieurs</strong>, Limoges. Développeur full-stack
+              passionné par la <strong>conception d'interfaces</strong>{" "}
+              soignées et l'<strong>innovation</strong>.
+            </p>
+            <div className="d-flex flex-wrap gap-2">
+              <span
+                className="tag"
                 style={{
-                  width: "100%",
-                  height: "100%",
-                  background: `linear-gradient(135deg, ${ACCENT}4d, ${GREEN}33)`,
-                  zIndex: 0,
-                  filter: "blur(25px)",
-                  transform: "scale(1.08)",
-                }}
-              ></div>
-
-              {/* Carte d'identité */}
-              <div
-                className="p-4 rounded-4 position-relative shadow-2xl"
-                style={{
-                  backgroundColor: "var(--color-surface)",
-                  border: "1px solid var(--color-border)",
-                  boxShadow: cardShadowStrong,
-                  zIndex: 1,
+                  backgroundColor: `${ACCENT}26`,
+                  color: ACCENT,
+                  border: `1px solid ${ACCENT}4d`,
                 }}
               >
-                <div className="avatar-ring mx-auto mb-4">
-                  <div className="avatar-inner">KC</div>
-                </div>
-
-                <h3
-                  className="fw-bold fs-4 mb-1"
-                  style={{ color: "var(--color-text-main)" }}
-                >
-                  Kakabi Christian
-                </h3>
-                <p
-                  className="small fw-semibold mb-3"
-                  style={{ color: ACCENT }}
-                >
-                  Étudiant Master 1 – EADL
-                </p>
-
-                <div className="d-flex flex-wrap justify-content-center gap-2 mb-3">
-                  <span
-                    className="badge px-3 py-2"
-                    style={{
-                      backgroundColor: `${ACCENT}26`,
-                      color: ACCENT,
-                      border: `1px solid ${ACCENT}4d`,
-                    }}
-                  >
-                    Software Engineer
-                  </span>
-                  <span
-                    className="badge px-3 py-2"
-                    style={{
-                      backgroundColor: `${GREEN}26`,
-                      color: GREEN,
-                      border: `1px solid ${GREEN}4d`,
-                    }}
-                  >
-                    UI/UX Figma
-                  </span>
-                </div>
-
-                <div
-                  className="d-flex align-items-center justify-content-center gap-2 small"
-                  style={{ color: "var(--color-text-muted)" }}
-                >
-                  <FaMapMarkerAlt style={{ color: RED }} />
-                  <span>3iL Ingénieurs · Limoges, France</span>
-                </div>
-              </div>
+                Software Engineer
+              </span>
+              <span
+                className="tag"
+                style={{
+                  backgroundColor: `${GREEN}26`,
+                  color: GREEN,
+                  border: `1px solid ${GREEN}4d`,
+                }}
+              >
+                Designer
+              </span>
+              <span
+                className="tag"
+                style={{
+                  backgroundColor: `${RED}1f`,
+                  color: RED,
+                  border: `1px solid ${RED}4d`,
+                }}
+              >
+                Student
+                
+              </span>
             </div>
           </div>
 
-          <div className="col-lg-7" data-aos="fade-left" data-aos-delay="200">
-            <div
-              className="p-4 p-lg-5 rounded-4 h-100 position-relative shadow-2xl"
-              style={{
-                backgroundColor: "var(--color-surface)",
-                border: "1px solid var(--color-border)",
-                boxShadow: cardShadowMed,
-              }}
-            >
-              <h3
-                className="fw-bold fs-4 mb-3 d-flex align-items-center gap-2"
-                style={{ color: ACCENT }}
-              >
-                <FaUserCheck /> Profil & Vision Créative
-              </h3>
-              <p
-                className="small lh-lg mb-3"
-                style={{ color: "var(--color-text-main)" }}
-              >
-                Je m'appelle{" "}
-                <strong style={{ color: ACCENT }}>Kakabi Christian</strong>,
-                étudiant en Master 1 en informatique, en formation{" "}
-                <strong style={{ color: ACCENT }}>
-                  EADL (Expert en Architecture et Développement Logiciel)
-                </strong>{" "}
-                à <strong style={{ color: GREEN }}>3iL Ingénieurs</strong>
-                en France dans la ville de{" "}
-                <strong style={{ color: ACCENT }}>Limoges</strong>. Au
-                quotidien, j'exerce ma passion pour le développement logiciel à
-                travers des technologies comme{" "}
-                <strong style={{ color: ACCENT }}>Laravel et React</strong>.
-              </p>
-              <p
-                className="small lh-lg mb-3"
-                style={{ color: "var(--color-text-muted)" }}
-              >
-                Alliant mon expertise en{" "}
-                <strong style={{ color: ACCENT }}>
-                  <FaPalette className="me-1" /> design UI/UX (Figma)
-                </strong>{" "}
-                et mon amour pour l'univers immersif des{" "}
-                <strong style={{ color: GREEN }}>
-                  <FaGamepad className="me-1" /> jeux vidéo
-                </strong>
-                , je conçois des interfaces ergonomiques, fluides et esthétiques
-                qui placent l'expérience utilisateur au cœur de chaque projet.
-              </p>
-              <div
-                className="d-flex align-items-center gap-2 small p-3 rounded-3 mt-4 shadow-sm"
-                style={{
-                  backgroundColor: insetBg,
-                  border: "1px solid var(--color-border)",
-                }}
-              >
-                <FaMapMarkerAlt style={{ color: RED }} className="fs-5" />
-                <span style={{ color: "var(--color-text-main)" }}>
-                  Limoges-France | +33 758 772 936
-                </span>
-              </div>
+          <div className="avatar-wrap" data-aos="zoom-in" data-aos-delay="150">
+            <div className="avatar-ring">
+              <div className="avatar-inner">KC</div>
             </div>
           </div>
         </div>
 
-        {/* Section 2 : Parcours Académique — frise verticale */}
-        <div className="mb-5" data-aos="fade-up" data-aos-delay="300">
-          <div
-            className="p-4 p-lg-5 rounded-4 shadow-2xl"
-            style={{
-              backgroundColor: "var(--color-surface)",
-              border: "1px solid var(--color-border)",
-              boxShadow: cardShadowMed,
-            }}
-          >
-            <div className="row align-items-center mb-4">
-              <div className="col-lg-7">
-                <h3
-                  className="fw-bold fs-4 m-0 d-flex align-items-center gap-2"
-                  style={{ color: GREEN }}
-                >
-                  <FaGraduationCap /> Parcours Académique & International
-                </h3>
+        {/* ===================== 01 — PROFIL ===================== */}
+        <div className="sec" data-aos="fade-up">
+          <SectionHead
+            index="01"
+            icon={<FaUserCheck />}
+            title="Profil & Vision Créative"
+            color={ACCENT}
+          />
+          <div className="about-text">
+            <p style={{ color: "var(--color-text-main)" }}>
+              Je m'appelle{" "}
+              <strong style={{ color: ACCENT }}>Kakabi Christian</strong>,
+              étudiant en Master 1 en informatique, en formation{" "}
+              <strong style={{ color: ACCENT }}>
+                EADL (Expert en Architecture et Développement Logiciel)
+              </strong>{" "}
+              à <strong style={{ color: GREEN }}>3iL Ingénieurs</strong> en
+              France dans la ville de{" "}
+              <strong style={{ color: ACCENT }}>Limoges</strong>. Au quotidien,
+              j'exerce ma passion pour le développement logiciel à travers des
+              technologies comme{" "}
+              <strong style={{ color: ACCENT }}>Laravel et React</strong>.
+            </p>
+            <p style={{ color: "var(--color-text-muted)" }}>
+              Alliant mon expertise en{" "}
+              <strong style={{ color: ACCENT }}>
+                <FaPalette className="me-1" /> design UI/UX (Figma)
+              </strong>{" "}
+              et mon amour pour l'univers immersif des{" "}
+              <strong style={{ color: GREEN }}>
+                <FaGamepad className="me-1" /> jeux vidéo
+              </strong>
+              , je conçois des interfaces ergonomiques, fluides et esthétiques
+              qui placent l'expérience utilisateur au cœur de chaque projet.
+            </p>
+          </div>
+        </div>
+
+        {/* ===================== 02 — PARCOURS ===================== */}
+        <div className="sec" data-aos="fade-up">
+          <SectionHead
+            index="02"
+            icon={<FaGraduationCap />}
+            title="Parcours Académique & International"
+            color={GREEN}
+          />
+
+          <div className="journey">
+            {academicSteps.map((step, i) => (
+              <div
+                key={step.period}
+                className={`j-row ${step.current ? "current" : ""}`}
+                style={{ ["--tl-color" as any]: step.color }}
+                data-aos="fade-up"
+                data-aos-delay={i * 100}
+              >
+                <div className="j-year">{step.year}</div>
+
+                <div className="j-rail">
+                  <span className="j-dot"></span>
+                </div>
+
+                <div className="j-body">
+                  <span className="j-period">
+                    {step.period}
+                    {step.current && <span className="j-pill">EN COURS</span>}
+                  </span>
+                  <h4 className="j-title">{step.title}</h4>
+                  <p className="j-place">{step.place}</p>
+                  {step.content && <p className="j-text">{step.content}</p>}
+                </div>
               </div>
-            </div>
+            ))}
+          </div>
+        </div>
 
-            <div className="tl-wrap">
-              {academicSteps.map((step, i) => {
-                const isRight = i % 2 === 1;
-                const aosType = isMobile
-                  ? "fade-up"
-                  : isRight
-                    ? "fade-left"
-                    : "fade-right";
+        {/* ===================== 03 — EXPÉRIENCE ===================== */}
+        <div className="sec" data-aos="fade-up">
+          <SectionHead
+            index="03"
+            icon={<FaBriefcase />}
+            title="Expérience Professionnelle"
+            color={ACCENT}
+          />
 
-                return (
-                  <div
-                    key={step.period}
-                    className={`tl-item ${isRight ? "right" : ""}`}
-                    style={{ ["--tl-color" as any]: step.color }}
-                    data-aos={aosType}
-                    data-aos-delay={350 + i * 100}
-                  >
-                    <span
-                      className={`tl-dot ${step.current ? "current" : ""}`}
-                    ></span>
-
-                    <div
-                      className="p-4 rounded-3 shadow-sm"
-                      style={{
-                        backgroundColor: insetBg,
-                        border: step.current
-                          ? `1px solid ${ACCENT}`
-                          : "1px solid var(--color-border)",
-                      }}
-                    >
-                      <span
-                        className="badge mb-2 px-3 py-1"
-                        style={
-                          step.current
-                            ? {
-                                backgroundColor: ACCENT,
-                                color: "#020617",
-                                fontWeight: "bold",
-                              }
-                            : {
-                                backgroundColor: "var(--color-surface-2)",
-                                color: "var(--color-text-muted)",
-                              }
-                        }
-                      >
-                        {step.period}
-                      </span>
-                      <h4
-                        className="fw-bold fs-6 mb-1"
-                        style={{ color: "var(--color-text-main)" }}
-                      >
-                        {step.title}
-                      </h4>
-                      <p
-                        className="small mb-2 fw-semibold"
-                        style={{ color: step.color }}
-                      >
-                        {step.place}
-                      </p>
-                      <p
-                        className="small mb-0"
-                        style={{ color: "var(--color-text-muted)" }}
-                      >
-                        {step.content}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
+          <div className="xp">
+            <h4>Stage Académique – LEVEGI</h4>
+            <p
+              className="small mb-3"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              <FaMapMarkerAlt className="me-1" style={{ color: RED }} /> Akwa,
+              Douala
+            </p>
+            <p
+              style={{
+                color: "var(--color-text-main)",
+                lineHeight: 1.8,
+                maxWidth: 680,
+              }}
+            >
+              Stage académique de deux mois effectué en vue de l'obtention du
+              DEC. Supervision technique assurée par{" "}
+              <strong>M. PAGOUEN KAWE Ragil</strong>.
+            </p>
+            <div className="d-flex flex-wrap gap-2">
+              <span
+                className="tag"
+                style={{
+                  backgroundColor: `${ACCENT}26`,
+                  color: ACCENT,
+                  border: `1px solid ${ACCENT}4d`,
+                }}
+              >
+                Programmation Application Mobile (PAM)
+              </span>
+              <span
+                className="tag"
+                style={{
+                  backgroundColor: `${GREEN}26`,
+                  color: GREEN,
+                  border: `1px solid ${GREEN}4d`,
+                }}
+              >
+                UI/UX & Développement
+              </span>
             </div>
           </div>
         </div>
 
-        {/* Section 3 : Expérience Professionnelle (Stage Levegi) */}
-        <div
-          className="row justify-content-center mb-5"
-          data-aos="fade-up"
-          data-aos-delay="500"
-        >
-          <div className="col-12">
-            <div
-              className="p-4 p-lg-5 rounded-4 shadow-2xl"
-              style={{
-                backgroundColor: "var(--color-surface)",
-                border: "1px solid var(--color-border)",
-                boxShadow: cardShadowMed,
-              }}
-            >
-              <div className="row align-items-center mb-4">
-                <div className="col-lg-7">
-                  <h3
-                    className="fw-bold fs-4 m-0 d-flex align-items-center gap-2"
-                    style={{ color: ACCENT }}
-                  >
-                    <FaBriefcase /> Expérience Professionnelle
-                  </h3>
-                </div>
-              </div>
-
-              <div
-                className="p-4 rounded-3 shadow-sm"
-                style={{
-                  backgroundColor: insetBg,
-                  border: "1px solid var(--color-border)",
-                }}
-              >
-                <div className="d-flex flex-wrap justify-content-between align-items-center mb-2">
-                  <h4
-                    className="fw-bold fs-6 mb-0"
-                    style={{ color: "var(--color-text-main)" }}
-                  >
-                    Stage Académique – LEVEGI
-                  </h4>
-                </div>
-                <p
-                  className="small mb-2"
-                  style={{ color: "var(--color-text-muted)" }}
-                >
-                  <FaMapMarkerAlt className="me-1" style={{ color: RED }} />{" "}
-                  Akwa, Douala
-                </p>
-                <p
-                  className="small mb-3"
-                  style={{ color: "var(--color-text-main)" }}
-                >
-                  Stage académique de deux mois effectué en vue de l'obtention
-                  du DEC. Supervision technique assurée par{" "}
-                  <strong style={{ color: "var(--color-text-main)" }}>
-                    M. PAGOUEN KAWE Ragil
-                  </strong>
-                  .
-                </p>
-                <div className="d-flex flex-wrap gap-2 small">
-                  <span
-                    className="badge px-3 py-1"
-                    style={{
-                      backgroundColor: `${ACCENT}26`,
-                      color: ACCENT,
-                      border: `1px solid ${ACCENT}4d`,
-                    }}
-                  >
-                    Programmation Application Mobile (PAM)
-                  </span>
-                  <span
-                    className="badge px-3 py-1"
-                    style={{
-                      backgroundColor: `${GREEN}26`,
-                      color: GREEN,
-                      border: `1px solid ${GREEN}4d`,
-                    }}
-                  >
-                    UI/UX & Développement
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
+        {/* ===================== CONTACT ===================== */}
+        <div className="contact-strip" data-aos="fade-up">
+          <span className="contact-pill">
+            <FaMapMarkerAlt style={{ color: RED }} /> Limoges, France
+          </span>
+          <span className="contact-pill">
+            <FaPhoneAlt style={{ color: ACCENT }} /> +33 758 772 936
+          </span>
         </div>
       </div>
     </section>
