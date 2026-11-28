@@ -346,12 +346,11 @@ export default function AboutContent() {
       ),
     },
     {
-      period: "2025 – 2026 (Troisième année – En cours)",
+      period: "2025 – 2026 (Troisième année)",
       title:
-        "IUC - Concepteur Développeur Web Full-Stack (CDWFS) & Perspective Internationale",
+        "IUC - Concepteur Développeur Web Full-Stack (CDWFS)",
       place: "Logbessou, Douala",
-      color: ACCENT,
-      current: true,
+      color: GREEN,
       content: (
         <>
           Maîtrise quotidienne de la stack{" "}
@@ -359,6 +358,19 @@ export default function AboutContent() {
             Laravel & React
           </strong>
           , conception UI/UX sur Figma.
+        </>
+      ),
+    },
+    {
+      period: "2026 – 2027 (Master 1 – En cours)",
+      title:
+        "3iL Ingénieurs - Expert en Architecture et Développement Logiciel (EADL)",
+      place: "Limoges, France",
+      color: ACCENT,
+      current: true,
+      content: (
+        <>
+        
         </>
       ),
     },
