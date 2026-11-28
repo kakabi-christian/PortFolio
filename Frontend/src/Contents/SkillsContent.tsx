@@ -1150,7 +1150,7 @@ export default function SkillsContent() {
               Mes <span style={{ color: theme.accent, transition: 'color 0.4s ease' }}>Compétences</span>
             </h2>
             <p className="lead fs-6 mb-4" style={{ color: 'var(--color-text-muted)', maxWidth: '650px' }}>
-              Explorez les technologies, frameworks, bases de données et outils que j'utilise pour concevoir des applications web et mobiles performantes — organisés comme trois univers d'un même stack.
+              Explorez les technologies, frameworks, bases de données et outils que j'utilise pour concevoir des applications web et mobiles performantes - organisés comme trois univers d'un même stack.
             </p>
 
             <div className="row g-3 mt-2" style={{ maxWidth: '680px' }}>
