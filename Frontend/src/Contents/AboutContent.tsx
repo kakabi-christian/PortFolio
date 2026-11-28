@@ -798,7 +798,7 @@ export default function AboutContent() {
         {/* ===================== HERO ===================== */}
         <div className="hero">
           <div data-aos="fade-right">
-            <div className="hero-kicker">À propos de moi</div>
+            {/* <div className="hero-kicker">À propos de moi</div> */}
             <h1 className="hero-name">
               Kakabi
               <br />
