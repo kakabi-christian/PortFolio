@@ -27,11 +27,11 @@ import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
 
 import { serviceApi } from '../Services/Service';
 import type { Service } from '../Models/Service';
-import photo from '../assets/ServiceImg.png';
+import photo from '../assets/Website.jpg';
 import { getStorageUrl } from '../Services/api';
 import { useTheme } from '../Context/ThemeContext';
 
-// Photo d'en-tête (carte tilt à droite) et image de secours pour un service sans image.
+// Photo d'en-tête (à droite) et image de secours pour un service sans image.
 // Remplace-la par une image dédiée aux services quand tu en auras une.
 const headerPhoto = photo;
 
@@ -307,47 +307,6 @@ function ServicesBackground3D({ isMobile, accent, isDark }: { isMobile: boolean;
 }
 
 /* ============================================================
-   CARTE PHOTO D'EN-TÊTE AVEC EFFET TILT 3D
-   ============================================================ */
-function HeaderPhotoTiltCard({ accent, children }: { accent: string; children: React.ReactNode }) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [12, -12]), { stiffness: 200, damping: 20 });
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-12, 12]), { stiffness: 200, damping: 20 });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = cardRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
-    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
-  };
-  const handleMouseLeave = () => {
-    mouseX.set(0);
-    mouseY.set(0);
-  };
-
-  return (
-    <motion.div
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        rotateX,
-        rotateY,
-        transformStyle: 'preserve-3d',
-        transformPerspective: 900,
-        display: 'inline-block',
-        filter: `drop-shadow(0 0 24px ${accent}33)`
-      }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-/* ============================================================
    CARTE SERVICE AVEC EFFET TILT 3D
    ============================================================ */
 function ServiceTiltCard({ children }: { children: React.ReactNode }) {
@@ -562,7 +521,7 @@ export default function ServiceContent() {
       <div className="container-fluid position-relative py-4 px-4 px-lg-5" style={{ zIndex: 2, color: 'var(--color-text-main)' }}>
         {/* En-tête — texte aligné à gauche, photo à droite */}
         <div className="row align-items-center mb-5 g-4" data-aos="fade-up">
-          <div className="col-lg-7 text-start">
+          <div className="col-lg-6 text-start">
             <div
               className="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill mb-3"
               style={{ backgroundColor: cardBg, border: `1px solid ${ACCENT}55` }}
@@ -609,13 +568,15 @@ export default function ServiceContent() {
             </div>
           </div>
 
-          <div className="col-lg-5 text-end d-flex justify-content-lg-end justify-content-center" data-aos="fade-left" data-aos-delay="150">
-            <div className="position-relative d-inline-block">
+          {/* Colonne de l'image : large, sans AOS et sans effet 3D */}
+          <div className="col-lg-6 text-end d-flex justify-content-lg-end justify-content-center">
+            <div className="position-relative w-100">
               <div
                 className="position-absolute top-50 start-50 translate-middle rounded-circle"
                 style={{
-                  width: '380px',
-                  height: '380px',
+                  width: '520px',
+                  height: '520px',
+                  maxWidth: '100%',
                   background: isDark
                     ? 'radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, rgba(34,197,94,0.05) 70%)'
                     : 'radial-gradient(circle, rgba(2, 132, 199, 0.14) 0%, rgba(21, 128, 61, 0.04) 70%)',
@@ -624,7 +585,7 @@ export default function ServiceContent() {
                 }}
               ></div>
 
-              <HeaderPhotoTiltCard accent={ACCENT}>
+              <div style={{ width: '100%', filter: `drop-shadow(0 0 24px ${ACCENT}33)` }}>
                 <div
                   className="p-3 rounded-4 position-relative shadow-2xl"
                   style={{
@@ -632,7 +593,8 @@ export default function ServiceContent() {
                     border: cardBorder,
                     zIndex: 1,
                     width: '100%',
-                    maxWidth: '460px',
+                    maxWidth: '760px',
+                    margin: '0 auto',
                     overflow: 'hidden',
                     minHeight: '300px',
                     display: 'flex',
@@ -644,10 +606,10 @@ export default function ServiceContent() {
                     src={headerPhoto}
                     alt="Services Visual"
                     className="img-fluid rounded-3"
-                    style={{ width: '100%', height: 'auto', maxHeight: '420px', objectFit: 'cover' }}
+                    style={{ width: '100%', height: 'auto', maxHeight: '520px', objectFit: 'cover' }}
                   />
                 </div>
-              </HeaderPhotoTiltCard>
+              </div>
             </div>
           </div>
         </div>

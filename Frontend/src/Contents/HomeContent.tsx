@@ -23,14 +23,8 @@ import 'aos/dist/aos.css';
 import * as THREE from 'three';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Line } from '@react-three/drei';
-import { 
-  motion, 
-  useMotionValue, 
-  useTransform, 
-  useSpring 
-} from 'framer-motion';
 
-import photo from '../assets/Photo.png';
+import VIDEO from '../assets/VIDEO_HOME.mp4';
 import projectFallback from '../assets/Project1.png';
 import { ProjectService } from '../Services/ProjectService';
 import type { Project } from '../Models/Project';
@@ -73,6 +67,13 @@ const STACK = [
   'Framer Motion',
   'Bootstrap'
 ];
+
+/* ============================================================
+   MARGES HORIZONTALES COMMUNES
+   Utilisées par la présentation ET par les sections du bas, pour
+   que tout commence au même niveau que "Salut, je suis...".
+   ============================================================ */
+const PAGE_CONTAINER = 'container-fluid px-4 px-lg-5';
 
 /* ============================================================
    HOOKS UTILITAIRES POUR LE FOND 3D
@@ -285,55 +286,7 @@ function HomeBackground3D({ accent, isDark }: { accent: string; isDark: boolean 
 }
 
 /* ============================================================
-   CARTE PHOTO AVEC EFFET TILT 3D INTERACTIF (Framer Motion)
-   ============================================================ */
-function PhotoTiltCard({ children }: { children: React.ReactNode }) {
-  const cardRef = useRef<HTMLDivElement>(null);
-
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [12, -12]), {
-    stiffness: 200,
-    damping: 20
-  });
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-12, 12]), {
-    stiffness: 200,
-    damping: 20
-  });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = cardRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
-    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
-  };
-
-  const handleMouseLeave = () => {
-    mouseX.set(0);
-    mouseY.set(0);
-  };
-
-  return (
-    <motion.div
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        rotateX,
-        rotateY,
-        transformStyle: 'preserve-3d',
-        transformPerspective: 900,
-        display: 'inline-block'
-      }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-/* ============================================================
-   TITRE DE SECTION RÉUTILISABLE
+   TITRE DE SECTION RÉUTILISABLE (centré)
    ============================================================ */
 function SectionTitle({
   before,
@@ -401,9 +354,9 @@ const HomeSections = React.memo(function HomeSections({ isDark }: { isDark: bool
 
   return (
     <div id="home-sections" className="position-relative" style={{ zIndex: 1 }}>
-      <div className="container pb-5">
+      {/* Mêmes marges que la présentation en haut de page */}
+      <div className={`${PAGE_CONTAINER} pb-5`}>
 
-       
         {/* Ce que je fais */}
         <div className="py-5">
           <SectionTitle
@@ -418,7 +371,7 @@ const HomeSections = React.memo(function HomeSections({ isDark }: { isDark: bool
               return (
                 <div key={item.title} className="col-12 col-md-4" data-aos="fade-up" data-aos-delay={100 + i * 100}>
                   <div
-                    className="p-4 p-lg-5 rounded-4 h-100"
+                    className="p-4 rounded-4 h-100"
                     style={{ backgroundColor: cardBg, border: cardBorder, boxShadow: cardShadow }}
                   >
                     <div
@@ -436,8 +389,6 @@ const HomeSections = React.memo(function HomeSections({ isDark }: { isDark: bool
           </div>
         </div>
 
-       
-
         {/* Projets à la une */}
         <div className="py-5">
           <SectionTitle
@@ -452,7 +403,7 @@ const HomeSections = React.memo(function HomeSections({ isDark }: { isDark: bool
               <div className="spinner-border" role="status" style={{ width: '2.5rem', height: '2.5rem', color: ACCENT }}></div>
             </div>
           ) : projects.length === 0 ? (
-            <p className="text-center mb-0" style={{ color: 'var(--color-text-muted)' }}>
+            <p className="text-start mb-0" style={{ color: 'var(--color-text-muted)' }}>
               Mes projets arrivent bientôt.
             </p>
           ) : (
@@ -523,7 +474,7 @@ const HomeSections = React.memo(function HomeSections({ isDark }: { isDark: bool
             </div>
           )}
 
-          <div className="text-center mt-5" data-aos="fade-up">
+          <div className="text-start mt-5" data-aos="fade-up">
             <Link
               to="/project"
               className="btn px-4 py-2 rounded-pill fw-bold d-inline-flex align-items-center gap-2"
@@ -534,14 +485,14 @@ const HomeSections = React.memo(function HomeSections({ isDark }: { isDark: bool
           </div>
         </div>
 
-        {/* Appel à l'action final */}
+        {/* Appel à l'action final : pleine largeur, mêmes bords que les cartes */}
         <div
-          className="text-center rounded-4 p-4 p-lg-5 mt-4 mx-auto"
-          style={{ backgroundColor: cardBg, border: `1px solid ${ACCENT}55`, boxShadow: cardShadow, maxWidth: '860px' }}
+          className="text-center rounded-4 p-4 p-lg-5 mt-4"
+          style={{ backgroundColor: cardBg, border: `1px solid ${ACCENT}55`, boxShadow: cardShadow }}
           data-aos="zoom-in"
         >
           <h3 className="fw-bold mb-2" style={{ color: 'var(--color-text-main)', letterSpacing: '-0.3px' }}>
-            Un projet, une idée ou une <span style={{ color: ACCENT }}>opportunité de stage</span> ?
+            Un projet, une idée   <span style={{ color: ACCENT }}></span> ?
           </h3>
           <p className="small mb-4 mx-auto" style={{ color: 'var(--color-text-muted)', maxWidth: '560px', lineHeight: 1.7 }}>
             Écrivez-moi quelques lignes sur ce que vous avez en tête. Je réponds à chaque message et je reviens vers vous rapidement.
@@ -660,11 +611,13 @@ export default function HomeContent() {
           className="d-flex align-items-center position-relative"
           style={{ minHeight: '100vh', paddingTop: '80px', zIndex: 1 }}
         >
-          <div className="container py-5 position-relative" style={{ zIndex: 1 }}>
-            <div className="row align-items-center g-5">
+          {/* Mêmes marges que la page Services : la colonne de la vidéo a la même largeur */}
+          <div className={`${PAGE_CONTAINER} py-5 position-relative`} style={{ zIndex: 1 }}>
+            {/* align-items-start : le haut de la vidéo est au niveau du titre "Salut, je suis..." */}
+            <div className="row align-items-start g-4">
               
               {/* Colonne de gauche : Texte et Présentation */}
-              <div className="col-lg-7" data-aos="fade-right">
+              <div className="col-lg-6" data-aos="fade-right">
                 <div className="mb-3">
                   
                 </div>
@@ -731,16 +684,17 @@ export default function HomeContent() {
 
               </div>
 
-              {/* Colonne de droite : Photo de profil avec effet 3D Tilt interactif & fond lumineux */}
-              <div className="col-lg-5 text-center" data-aos="zoom-in" data-aos-delay="300">
-                <div className="position-relative d-inline-block">
+              {/* Colonne de droite : Vidéo de présentation (sans effet 3D au survol) */}
+              <div className="col-lg-6 text-center" data-aos="zoom-in" data-aos-delay="300">
+                <div className="position-relative w-100">
                   
                   {/* Effet d'arrière-plan lumineux : intensité réduite en light mode pour éviter le halo trop visible sur fond clair */}
                   <div 
                     className="position-absolute top-50 start-50 translate-middle rounded-circle"
                     style={{ 
-                      width: '320px', 
-                      height: '320px', 
+                      width: '520px', 
+                      height: '520px', 
+                      maxWidth: '100%',
                       background: isDark
                         ? 'radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, rgba(34, 197, 94, 0.05) 70%)'
                         : 'radial-gradient(circle, rgba(2, 132, 199, 0.14) 0%, rgba(21, 128, 61, 0.04) 70%)',
@@ -749,27 +703,40 @@ export default function HomeContent() {
                     }}
                   ></div>
                   
-                  {/* Carte photo encapsulée dans le composant de Tilt 3D */}
-                  <PhotoTiltCard>
-                    <div 
-                      className="p-3 rounded-4 position-relative shadow-2xl" 
-                      style={{ 
-                        backgroundColor: 'var(--color-surface)', 
-                        border: '1px solid var(--color-border)',
-                        zIndex: 1,
-                        maxWidth: '360px',
-                        margin: '0 auto',
-                        transition: 'background-color 0.3s ease, border-color 0.3s ease'
+                  {/* Carte vidéo : mêmes dimensions que l'image de la page Services */}
+                  <div 
+                    className="p-3 rounded-4 position-relative shadow-2xl" 
+                    style={{ 
+                      backgroundColor: 'var(--color-surface)', 
+                      border: '1px solid var(--color-border)',
+                      zIndex: 1,
+                      width: '100%',
+                      maxWidth: '760px',
+                      margin: '0 auto',
+                      overflow: 'hidden',
+                      minHeight: '300px',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      transition: 'background-color 0.3s ease, border-color 0.3s ease'
+                    }}
+                  >
+                    <video
+                      src={VIDEO}
+                      className="img-fluid rounded-3"
+                      style={{ width: '100%', height: 'auto', maxHeight: '520px', objectFit: 'cover' }}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="auto"
+                      onEnded={(e) => {
+                        e.currentTarget.currentTime = 0;
+                        e.currentTarget.play();
                       }}
-                    >
-                      <img 
-                        src={photo} 
-                        alt="Talla Kouetche Kakabi Christian" 
-                        className="img-fluid rounded-3"
-                        style={{ width: '100%' }}
-                      />
-                    </div>
-                  </PhotoTiltCard>
+                      aria-label="Talla Kouetche Kakabi Christian"
+                    />
+                  </div>
 
                 </div>
               </div>

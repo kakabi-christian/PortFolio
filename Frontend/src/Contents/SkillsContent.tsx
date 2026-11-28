@@ -317,47 +317,6 @@ function StaticBackground({ accent }: { accent: string }) {
 }
 
 /* ============================================================
-   CARTE PHOTO AVEC EFFET TILT 3D (inchangée)
-   ============================================================ */
-function PhotoTiltCard({ children, accent }: { children: React.ReactNode; accent: string }) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [12, -12]), { stiffness: 200, damping: 20 });
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-12, 12]), { stiffness: 200, damping: 20 });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = cardRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
-    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
-  };
-  const handleMouseLeave = () => {
-    mouseX.set(0);
-    mouseY.set(0);
-  };
-
-  return (
-    <motion.div
-      ref={cardRef}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{
-        rotateX,
-        rotateY,
-        transformStyle: 'preserve-3d',
-        transformPerspective: 900,
-        display: 'inline-block',
-        filter: `drop-shadow(0 0 24px ${accent}33)`
-      }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-/* ============================================================
    DISPOSITION ORBITALE DYNAMIQUE
    ============================================================ */
 const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
@@ -1177,7 +1136,7 @@ export default function SkillsContent() {
 
       <div className="container-fluid position-relative py-4 px-4 px-lg-5" style={{ zIndex: 2, color: 'var(--color-text-main)' }}>
         <div className="row align-items-center mb-5 g-4" data-aos="fade-up">
-          <div className="col-lg-7 text-start">
+          <div className="col-lg-6 text-start">
             <div
               className="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill mb-3"
               style={{ backgroundColor: 'var(--color-surface)', border: `1px solid ${theme.accent}55`, transition: 'border-color 0.4s ease' }}
@@ -1220,13 +1179,15 @@ export default function SkillsContent() {
             </div>
           </div>
 
-          <div className="col-lg-5 text-end d-flex justify-content-lg-end justify-content-center">
-            <div className="position-relative d-inline-block">
+          {/* Colonne de l'image : mêmes dimensions que la page Services, sans effet 3D */}
+          <div className="col-lg-6 text-end d-flex justify-content-lg-end justify-content-center">
+            <div className="position-relative w-100">
               <div
                 className="position-absolute top-50 start-50 translate-middle rounded-circle"
                 style={{
-                  width: '380px',
-                  height: '380px',
+                  width: '520px',
+                  height: '520px',
+                  maxWidth: '100%',
                   background: `radial-gradient(circle, ${theme.glow} 0%, rgba(34,197,94,0.05) 70%)`,
                   zIndex: 0,
                   filter: 'blur(35px)',
@@ -1234,7 +1195,7 @@ export default function SkillsContent() {
                 }}
               ></div>
 
-              <PhotoTiltCard accent={theme.accent}>
+              <div style={{ width: '100%', filter: `drop-shadow(0 0 24px ${theme.accent}33)` }}>
                 <div
                   className="p-3 rounded-4 position-relative shadow-2xl"
                   style={{
@@ -1242,7 +1203,8 @@ export default function SkillsContent() {
                     border: '1px solid var(--color-border)',
                     zIndex: 1,
                     width: '100%',
-                    maxWidth: '460px',
+                    maxWidth: '760px',
+                    margin: '0 auto',
                     overflow: 'hidden',
                     minHeight: '300px',
                     display: 'flex',
@@ -1260,11 +1222,11 @@ export default function SkillsContent() {
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 1.05 }}
                       transition={{ duration: 0.6, ease: 'easeInOut' }}
-                      style={{ width: '100%', height: 'auto', maxHeight: '420px', objectFit: 'cover' }}
+                      style={{ width: '100%', height: 'auto', maxHeight: '520px', objectFit: 'cover' }}
                     />
                   </AnimatePresence>
                 </div>
-              </PhotoTiltCard>
+              </div>
             </div>
           </div>
         </div>
