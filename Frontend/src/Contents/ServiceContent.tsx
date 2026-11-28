@@ -606,7 +606,7 @@ export default function ServiceContent() {
                     src={headerPhoto}
                     alt="Services Visual"
                     className="img-fluid rounded-3"
-                    style={{ width: '100%', height: 'auto', maxHeight: '520px', objectFit: 'cover' }}
+                    style={{ width: '100%', height: '400px', maxHeight: '520px', objectFit: 'cover' }}
                   />
                 </div>
               </div>

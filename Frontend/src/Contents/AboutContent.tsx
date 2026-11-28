@@ -19,8 +19,6 @@ import * as THREE from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Line } from "@react-three/drei";
 
-import photoVeste from "../assets/Photo About 2.png";
-
 type GeometryKind = "icosahedron" | "torus" | "octahedron";
 
 /* ============================================================
@@ -384,8 +382,75 @@ export default function AboutContent() {
         transition: "background-color 0.3s ease",
       }}
     >
-      {/* Styles de la frise verticale du parcours académique */}
+      {/* Styles de la frise verticale + avatar */}
       <style>{`
+        /* ---------- Marge latérale de la page ---------- */
+        .page-wrap.container-fluid {
+          max-width: none;
+          padding-left: 16px;
+          padding-right: 16px;
+        }
+        @media (min-width: 768px) {
+          .page-wrap.container-fluid {
+            padding-left: 60px;
+            padding-right: 60px;
+          }
+        }
+
+        /* ---------- Carte d'identité : largeur ---------- */
+        .profile-card-wrap {
+          position: relative;
+          width: 100%;
+          max-width: 420px;
+          margin: 0 auto;
+        }
+        @media (min-width: 992px) {
+          .profile-card-wrap {
+            max-width: none;
+            margin: 0;
+          }
+        }
+
+        /* ---------- Avatar KC ---------- */
+        .avatar-ring {
+          position: relative;
+          width: 160px;
+          height: 160px;
+          border-radius: 50%;
+          animation: avatarPulse 3s ease-in-out infinite;
+        }
+        .avatar-ring::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          border-radius: 50%;
+          background: conic-gradient(from 0deg, ${ACCENT}, ${GREEN}, ${ACCENT});
+          animation: ringSpin 8s linear infinite;
+        }
+        .avatar-inner {
+          position: absolute;
+          inset: 6px;
+          border-radius: 50%;
+          background: ${insetBg};
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 3.2rem;
+          font-weight: 800;
+          letter-spacing: 2px;
+          color: ${ACCENT};
+          text-shadow: ${isDark ? `0 0 24px ${ACCENT}80` : "none"};
+          z-index: 1;
+        }
+        @keyframes ringSpin {
+          to { transform: rotate(360deg); }
+        }
+        @keyframes avatarPulse {
+          0%, 100% { box-shadow: 0 0 20px ${ACCENT}40; }
+          50%      { box-shadow: 0 0 42px ${ACCENT}73; }
+        }
+
+        /* ---------- Frise verticale ---------- */
         .tl-wrap {
           position: relative;
           padding: 8px 0;
@@ -501,13 +566,15 @@ export default function AboutContent() {
         }}
       ></div>
 
-      <div className="container py-4 position-relative" style={{ zIndex: 1 }}>
+      <div
+        className="container-fluid page-wrap py-4 position-relative"
+        style={{ zIndex: 1 }}
+      >
         {/* En-tête de la page */}
         <div className="text-center mb-5" data-aos="fade-up">
-          
           <h2
             className="fw-bold display-5 mb-2"
-            style={{ color: "var(--color-text-main)" , marginTop: "25px" }}
+            style={{ color: "var(--color-text-main)", marginTop: "25px" }}
           >
             À propos de{" "}
             <span
@@ -545,10 +612,8 @@ export default function AboutContent() {
             data-aos="fade-right"
             data-aos-delay="100"
           >
-            <div
-              className="position-relative d-inline-block w-100"
-              style={{ maxWidth: "380px" }}
-            >
+            <div className="profile-card-wrap">
+              {/* Halo flou derrière la carte */}
               <div
                 className="position-absolute top-50 start-50 translate-middle rounded-4"
                 style={{
@@ -561,8 +626,9 @@ export default function AboutContent() {
                 }}
               ></div>
 
+              {/* Carte d'identité */}
               <div
-                className="p-3 rounded-4 position-relative overflow-hidden shadow-2xl"
+                className="p-4 rounded-4 position-relative shadow-2xl"
                 style={{
                   backgroundColor: "var(--color-surface)",
                   border: "1px solid var(--color-border)",
@@ -570,36 +636,52 @@ export default function AboutContent() {
                   zIndex: 1,
                 }}
               >
-                <div
-                  className="overflow-hidden rounded-3 position-relative shadow-lg"
-                  style={{ minHeight: "420px" }}
+                <div className="avatar-ring mx-auto mb-4">
+                  <div className="avatar-inner">KC</div>
+                </div>
+
+                <h3
+                  className="fw-bold fs-4 mb-1"
+                  style={{ color: "var(--color-text-main)" }}
                 >
-                  <img
-                    src={photoVeste}
-                    alt="Kakabi Christian en veste"
-                    className="img-fluid rounded-3 w-100"
+                  Kakabi Christian
+                </h3>
+                <p
+                  className="small fw-semibold mb-3"
+                  style={{ color: ACCENT }}
+                >
+                  Étudiant Master 1 – EADL
+                </p>
+
+                <div className="d-flex flex-wrap justify-content-center gap-2 mb-3">
+                  <span
+                    className="badge px-3 py-2"
                     style={{
-                      objectFit: "cover",
-                      maxHeight: "440px",
-                      minHeight: "420px",
-                      transition: "transform 0.7s ease",
-                    }}
-                    onMouseEnter={(e) =>
-                      (e.currentTarget.style.transform = "scale(1.06)")
-                    }
-                    onMouseLeave={(e) =>
-                      (e.currentTarget.style.transform = "scale(1)")
-                    }
-                  />
-                  <div
-                    className="position-absolute bottom-0 start-0 w-100 p-3 text-center"
-                    style={{
-                      background:
-                        "linear-gradient(to top, rgba(15, 23, 42, 0.95), transparent)",
+                      backgroundColor: `${ACCENT}26`,
+                      color: ACCENT,
+                      border: `1px solid ${ACCENT}4d`,
                     }}
                   >
-                    
-                  </div>
+                    Software Engineer
+                  </span>
+                  <span
+                    className="badge px-3 py-2"
+                    style={{
+                      backgroundColor: `${GREEN}26`,
+                      color: GREEN,
+                      border: `1px solid ${GREEN}4d`,
+                    }}
+                  >
+                    UI/UX Figma
+                  </span>
+                </div>
+
+                <div
+                  className="d-flex align-items-center justify-content-center gap-2 small"
+                  style={{ color: "var(--color-text-muted)" }}
+                >
+                  <FaMapMarkerAlt style={{ color: RED }} />
+                  <span>3iL Ingénieurs · Limoges, France</span>
                 </div>
               </div>
             </div>
@@ -630,9 +712,11 @@ export default function AboutContent() {
                 <strong style={{ color: ACCENT }}>
                   EADL (Expert en Architecture et Développement Logiciel)
                 </strong>{" "}
-                à <strong style={{ color: GREEN }}>3iL Ingénieurs</strong> 
-                en France dans la ville de <strong style={{ color: ACCENT }}>Limoges</strong>. Au quotidien, j'exerce ma passion pour le
-                développement logiciel à travers des technologies comme{" "}
+                à <strong style={{ color: GREEN }}>3iL Ingénieurs</strong>
+                en France dans la ville de{" "}
+                <strong style={{ color: ACCENT }}>Limoges</strong>. Au
+                quotidien, j'exerce ma passion pour le développement logiciel à
+                travers des technologies comme{" "}
                 <strong style={{ color: ACCENT }}>Laravel et React</strong>.
               </p>
               <p
@@ -659,7 +743,7 @@ export default function AboutContent() {
               >
                 <FaMapMarkerAlt style={{ color: RED }} className="fs-5" />
                 <span style={{ color: "var(--color-text-main)" }}>
-                  Village-Elf / Akwa, Douala — Cameroun | +237 658 78 84 48
+                  Limoges-France | +33 758 772 936
                 </span>
               </div>
             </div>

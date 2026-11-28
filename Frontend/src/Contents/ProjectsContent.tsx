@@ -521,7 +521,7 @@ export default function ProjectsContent() {
                     src={headerPhoto}
                     alt="Projets Visual"
                     className="img-fluid rounded-3"
-                    style={{ width: '100%', height: 'auto', maxHeight: '520px', objectFit: 'cover' }}
+                    style={{ width: '100%', height: '420px', maxHeight: '520px', objectFit: 'cover' }}
                   />
                 </div>
               </div>
