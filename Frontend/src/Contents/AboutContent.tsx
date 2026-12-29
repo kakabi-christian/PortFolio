@@ -406,6 +406,7 @@ export default function AboutContent() {
         minHeight: "100vh",
         color: "var(--color-text-main)",
         transition: "background-color 0.3s ease",
+        // marginLeft:"-7%",
       }}
     >
       <style>{`
